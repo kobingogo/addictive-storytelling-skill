@@ -30,13 +30,17 @@ Identify the user's intent and channel (`short-video` | `longform` | `launch`), 
 
 Load only the reference file needed for the current step:
 
-- Choosing or inventing a story shell → read [format-steal-library.md](./references/format-steal-library.md) (24 proven shells across Short Video, X/WeChat Longform, and AI/Product Launch).
+- Choosing or inventing a story shell → read [format-steal-library.md](./references/format-steal-library.md) (25 proven shells across Short Video, X/WeChat Longform, and AI/Product Launch).
 - Scoring drafts, picking emotional arcs, checking Setup/Payoff, or running the emotion-quadrant safety check → read [psychology-rubric.md](./references/psychology-rubric.md).
-- Running objective static checks on any draft → run:
+- Running objective static checks on any draft (resolve `<skill_dir>` to the directory containing this `SKILL.md`, e.g., `~/.agents/skills/addictive-storytelling` or workspace `.agents/skills/addictive-storytelling`—never rely on CWD `./scripts/`):
 
 ```bash
-python3 ./scripts/lint_story.py <draft_path> --mode <short-video|longform|launch> [--product "<BrandOrProductName>"]
+python3 <skill_dir>/scripts/lint_story.py <draft_path> \
+  --mode <short-video|longform|launch> \
+  [--product "<BrandOrProductName>"] [--max-seconds <N>] --strict
 ```
+
+> **Channel Selection Rule**: For a short-form product launch video (TikTok/Douyin/Reels), ALWAYS pass `--mode short-video --product "<Name>" --max-seconds 60` (so strict 2-second hook and duration guardrails apply). Reserve `--mode launch` for written launch posts, landing pages, or threads.
 
 ---
 
@@ -50,8 +54,8 @@ Every deliverable MUST pass all 5 gates in order. Do not skip directly to prose.
   1. **Familiar Shell (Format Steal)**: Name the exact proven template borrowed (from [format-steal-library.md](./references/format-steal-library.md) or cross-niche adaptation).
   2. **Pattern Break**: State the exact unexpected twist that breaks the brain's prediction.
 - **Channel Calibration**:
-  - `short-video`: First frame + first spoken line (<= 16 Chinese chars / <= 12 English words).
-  - `longform`: Title + opening 2 sentences (break conventional wisdom immediately).
+  - `short-video`: First frame + first spoken line (`<= 18` mixed Chinese chars / English words, ~2.5s; `> 18` triggers `WARN`, `> 28` triggers `ERROR`).
+  - `longform`: H1 Title + opening 2 sentences (both are audited—never sneak ad-speak, clichés, or buzzwords into the H1 title).
   - `launch`: Never open with a logo animation or "Introducing X"; open inside a familiar pain/challenge shell.
 
 ### Gate 2 · STAY — Earn Retention (First 2 seconds / First 80 chars)
@@ -96,9 +100,10 @@ Every deliverable MUST pass all 5 gates in order. Do not skip directly to prose.
 
 Before returning any drafted or rewritten piece to the user:
 
-1. Save the draft to a file (or pass text via stdin) and run:
+1. Save **only the pure script / article / `.srt` text** to a temp file (exclude the 5-Gate Blueprint Table; `lint_story.py` v1.1 automatically strips `.srt` timecodes and `[画面]`/`[0:00-0:03]` storyboard tags) and run:
    ```bash
-   python3 ./scripts/lint_story.py <draft_file> --mode <short-video|longform|launch> [--product "<name>"]
+   python3 <skill_dir>/scripts/lint_story.py <draft_file> \
+     --mode <short-video|longform|launch> [--product "<name>"] [--max-seconds <N>] --strict
    ```
 2. Resolve **all `ERROR` (P0) findings** and evaluate every `WARN` (P1) finding (fix or explicitly justify why an exception is intentional).
 3. Re-run `lint_story.py` and include the concise verification summary (score + 0 P0 errors) alongside the final deliverable.

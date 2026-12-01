@@ -14,8 +14,8 @@
 我干脆把 @tuanle 这套 5 步框架做成了一个全能版开源 Agent Skill（适配 Claude Code / Antigravity / Codex / Cursor），不只是写了几行空洞 Prompt：
 
 ✅ 全能三场景：短视频脚本 / X 长文 & 公众号 / AI 产品冷启动通用
-✅ 内置 24 套跨平台「结构借壳（Format Steal）」中文实战壳库
-✅ 自带零依赖 Python 确定性体检脚本 lint_story.py：1 秒自动揪出前 2 秒硬广、AI 黑话、“然后”流水账和廉价焦虑（实测把一条 4 分硬广脚本直接改到 100 分 PASS）
+✅ 内置 25 套跨平台「结构借壳（Format Steal）」中文实战壳库
+✅ 自带零依赖 Python 确定性体检脚本 lint_story.py（原生支持 .srt 字幕与分镜稿）：1 秒自动揪出 H1/前 2 秒硬广、AI 黑话、“然后”流水账、超长时长和廉价焦虑（实测把一条 4 分硬广脚本直接改到 100 分 PASS）
 
 MIT 开源自取，装完直接用 👇
 https://github.com/kobingogo/addictive-storytelling-skill

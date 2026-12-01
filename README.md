@@ -14,7 +14,7 @@
   [1. STOP]        [2. STAY]        [3. FEEL]         [4. FINISH]         [5. SEND]
   < 1 秒按住拇指    前 2 秒锁注意力   中段卸下防备       结尾全数兑现         看完忍不住转发
   ───────────────► ───────────────► ────────────────► ─────────────────► ────────────────
-  • 24 套爆款借壳   • 严禁产品前置    • 闭眼画面测试     • 零废帧节拍        • 3 秒一句话复述
+  • 25 套爆款借壳   • 严禁产品前置    • 闭眼画面测试     • 零废帧节拍        • 3 秒一句话复述
   • 打破大脑预判    • 4 问快速定位    • 手段-目的链 L3   • But / Therefore  • 右上高能正情绪
                    • 现场细节背书    • 零抽象黑话       • 契诃夫之枪台账    • 转发者僚机自检
                                                       • 6 弧线优先橙 3 条
@@ -26,8 +26,8 @@
 
 ### 核心特性
 - **全能三场景三模式**：全面覆盖 `short-video`（短视频脚本）、`longform`（X 长文 / 公众号 / Substack）、`launch`（AI 工具 / SaaS 产品冷启动），内置 **从 0 搭骨架（Create） / 毒舌诊断改写（Audit） / 爆款反推借壳（Deconstruct）** 三大工作模式。
-- **确定性体检引擎 [`scripts/lint_story.py`](./scripts/lint_story.py)**：纯 Python 3.9+ 标准库（零第三方依赖），自动扫描 7 类致命结构病灶（前 2 秒产品硬广、烂大街头衔、中英 AI 黑话与无画面词、`And Then` 流水账密度、超长文字墙、廉价焦虑诱导、开头悬念缺失），精准定位行号并支持 `--strict` 与 `--json`。
-- **24 套跨赛道「结构借壳」实战库 [`references/format-steal-library.md`](./references/format-steal-library.md)**：短视频 8 壳 + 长文 8 壳 + 产品冷启动 8 壳，均附“熟壳原型 + 破预期机关 + 中文改写范例”。
+- **确定性体检引擎 [`scripts/lint_story.py`](./scripts/lint_story.py)（v1.1 + 回归测试套件）**：纯 Python 3.9+ 标准库（零第三方依赖），原生支持 **Markdown / 纯文本 / 分镜稿（自动剥离 `[画面]` 与时间戳）/ `.srt` 字幕**，自动扫描 7 类致命结构病灶（H1 标题与前 2 秒产品硬广、烂大街头衔、中英 AI 黑话与无画面词、对称精确的 `And-Then` vs `But/Therefore` 统计、超长段落与 `--max-seconds` 时长守卫、廉价焦虑诱导、开头悬念缺失），精准定位行号并附带 `scripts/test_lint_story.py` 自动化回归单测。
+- **25 套跨赛道「结构借壳」实战库 [`references/format-steal-library.md`](./references/format-steal-library.md)**：短视频 9 壳 + 长文 8 壳 + 产品冷启动 8 壳，均附“熟壳原型 + 破预期机关 + 中文改写范例”。
 - **渐进式披露（Progressive Disclosure）**：主文件 [`SKILL.md`](./SKILL.md) 极度精炼不吃上下文，打分表与壳库按需加载，适配 **Antigravity / Claude Code / Codex / Cursor / OpenClaw** 等所有支持 `SKILL.md` 的 Agent。
 
 ---
@@ -64,14 +64,18 @@ git clone https://github.com/kobingogo/addictive-storytelling-skill.git \
 哪怕不启动 Agent，你也可以直接拿脚本给任何短视频脚本、长文草稿或发布文案做 1 秒体检：
 
 ```bash
-# 检查短视频脚本（拦截前 2 秒出现产品名 ClipFlow）
-python3 scripts/lint_story.py your_script.md --mode short-video --product "ClipFlow" --strict
+# 检查短视频脚本（拦截前 2 秒出现产品名 ClipFlow，并限制口播 <= 60 秒）
+python3 scripts/lint_story.py your_script.md --mode short-video --product "ClipFlow" --max-seconds 60 --strict
 
-# 检查 X 长文 / 公众号文章
+# 直接体检现成短视频 .srt 字幕文件
+python3 scripts/lint_story.py captions.srt --mode short-video --product "ClipFlow"
+
+# 检查 X 长文 / 公众号文章（自动覆盖 H1 标题与正文前段）
 python3 scripts/lint_story.py article.md --mode longform
 
-# 输出 JSON 给自动化工作流 / CI 使用
+# 输出 JSON 给自动化工作流 / CI 使用，或运行内置回归测试
 python3 scripts/lint_story.py pitch.md --mode launch --product "MyApp" --json
+python3 scripts/test_lint_story.py
 ```
 
 ### 真实实测对比（摘自 [`examples/before_after_demo.md`](./examples/before_after_demo.md)）
@@ -98,10 +102,11 @@ addictive-storytelling-skill/
 ├── LICENSE                            # MIT 开源协议
 ├── X_REPLY_SHARE.md                   # X 评论区即贴即用分享文案 + 独立精简单卡版
 ├── references/
-│   ├── format-steal-library.md        # 24 套跨平台爆款「结构借壳」库（短视频 / 长文 / 产品冷启动）
+│   ├── format-steal-library.md        # 25 套跨平台爆款「结构借壳」库（短视频 / 长文 / 产品冷启动）
 │   └── psychology-rubric.md           # 100 分制评分卡、6 情绪弧线、四象限安检、契诃夫之枪台账
 ├── scripts/
-│   └── lint_story.py                  # 零依赖 Python 确定性叙事静态校验脚本
+│   ├── lint_story.py                  # 零依赖 Python 确定性叙事静态校验脚本（v1.1，原生支持 .srt 与分镜）
+│   └── test_lint_story.py             # 自动化回归单元测试套件
 └── examples/
     └── before_after_demo.md           # 实测 4/100 → 100/100 完整改造案例
 ```
