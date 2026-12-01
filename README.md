@@ -1,122 +1,130 @@
+<p align="center">
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="./README.zh-TW.md">繁體中文</a> · <a href="./README.ja.md">日本語</a>
+</p>
+
 # Addictive Storytelling Skill (`Stop · Stay · Feel · Finish · Send`)
 
-> **把 40 亿播放操盘手 Tuan Le（`@tuanle`）的《上瘾叙事心理学》拆解成一套跨端可运行的 Agent Skill + 零依赖确定性叙事校验器。**
+> **A production-grade, cross-agent storytelling Skill & deterministic linter (`v0.1.0`) distilled from Tuan Le's (`@tuanle`) 4-billion-view psychology framework.**
 >
-> *A production-grade, cross-agent storytelling skill & deterministic linter distilled from Tuan Le's 4-billion-view framework—built for Short Videos (TikTok / Douyin / Reels), Long-form Articles (X Articles / WeChat / Substack), and AI/Product Launches.*
+> Built for **Short-Form Videos** (TikTok / Reels / Shorts / Douyin), **Long-Form Articles** (X Articles / Substack / WeChat), and **AI / Product Launches**—with bilingual (EN / ZH) support out of the box.
 
 ---
 
-## 为什么不是又一个“复制粘贴 Prompt”？
+## Why Not Another "Copy-Paste Summary Prompt"?
 
-大多数“把爆文转成 Skill”的产物只是把文章换成 Markdown 清单让 AI 喊口号。本仓库把 5 个认知阶段做成了**硬门禁（Hard Gates）+ 可复用壳库 + 确定性静态代码检查**：
+Most "article-to-skill" conversions just rephrase an essay into vague bullet points ("make it engaging", "add curiosity"). This repository turns the 5 cognitive stages into **enforceable Hard Gates + a 25-template Format Steal library + a deterministic Python static linter**:
 
 ```text
   [1. STOP]        [2. STAY]        [3. FEEL]         [4. FINISH]         [5. SEND]
-  < 1 秒按住拇指    前 2 秒锁注意力   中段卸下防备       结尾全数兑现         看完忍不住转发
-  ───────────────► ───────────────► ────────────────► ─────────────────► ────────────────
-  • 25 套爆款借壳   • 严禁产品前置    • 闭眼画面测试     • 零废帧节拍        • 3 秒一句话复述
-  • 打破大脑预判    • 4 问快速定位    • 手段-目的链 L3   • But / Therefore  • 右上高能正情绪
-                   • 现场细节背书    • 零抽象黑话       • 契诃夫之枪台账    • 转发者僚机自检
-                                                      • 6 弧线优先橙 3 条
+  < 1s Thumb-Stop  First 2s Hook    Drop Defenses     Pay Off Every Beat  Impress Their Friend
+  ───────────────► ───────────────► ────────────────► ─────────────────► ────────────────────
+  • 25 Format      • Zero Product   • Eyes-Closed     • Zero Dead Space   • 3s One-Sentence
+    Steal Shells     in Hook          Imagery Test    • But / Therefore     Retell Gate
+  • Pattern Break  • 4-Q Orient     • Means-End L3    • Chekhov's Gun     • Upper-Right High
+                   • Proof-of-Work  • Zero AI Slop      Setup→Payoff        Arousal Check
+                     Authority                        • 6 Arcs (Top 3)    • Wingman Signal
                                           │
                                           ▼
-                          [scripts/lint_story.py 确定性体检]
+                       [scripts/lint_story.py Deterministic Linter]
                  4/100 (FAIL, 4 P0 Errors) ──► 100/100 (PASS, 0 Errors)
 ```
 
-### 核心特性
-- **全能三场景三模式**：全面覆盖 `short-video`（短视频脚本）、`longform`（X 长文 / 公众号 / Substack）、`launch`（AI 工具 / SaaS 产品冷启动），内置 **从 0 搭骨架（Create） / 毒舌诊断改写（Audit） / 爆款反推借壳（Deconstruct）** 三大工作模式。
-- **确定性体检引擎 [`scripts/lint_story.py`](./scripts/lint_story.py)（v0.1.0 + 回归测试套件）**：纯 Python 3.9+ 标准库（零第三方依赖），原生支持 **Markdown / 纯文本 / 分镜稿（自动剥离 `[画面]` 与时间戳）/ `.srt` 字幕**，自动扫描 7 类致命结构病灶（H1 标题与前 2 秒产品硬广、烂大街头衔、中英 AI 黑话与无画面词、对称精确的 `And-Then` vs `But/Therefore` 统计、超长段落与 `--max-seconds` 时长守卫、廉价焦虑诱导、开头悬念缺失），精准定位行号并附带 `scripts/test_lint_story.py` 自动化回归单测。
-- **25 套跨赛道「结构借壳」实战库 [`references/format-steal-library.md`](./references/format-steal-library.md)**：短视频 9 壳 + 长文 8 壳 + 产品冷启动 8 壳，均附“熟壳原型 + 破预期机关 + 中文改写范例”。
-- **渐进式披露（Progressive Disclosure）**：主文件 [`SKILL.md`](./SKILL.md) 极度精炼不吃上下文，打分表与壳库按需加载，适配 **Antigravity / Claude Code / Codex / Cursor / OpenClaw** 等所有支持 `SKILL.md` 的 Agent。
+### Key Features
+- **3 Channels × 3 Working Modes**: Covers `short-video`, `longform`, and `launch`, with **Mode A (`create` from scratch)**, **Mode B (`audit` & rewrite)**, and **Mode C (`deconstruct` viral hits into reusable shells)**.
+- **Deterministic Static Linter [`scripts/lint_story.py`](./scripts/lint_story.py) (`v0.1.0` + regression suite)**: Pure Python 3.9+ stdlib (zero third-party dependencies). Natively parses **Markdown, plain text, annotated storyboards (strips `[0:00-0:03]` / `[Visual]` tags), and `.srt` subtitle files**. Catches 7 fatal structural bugs—early product pitches in H1 titles or first-2s hooks, cliché authority labels, EN/ZH AI-slop buzzwords, symmetric `And-Then` vs `But/Therefore` counts, wall-of-text paragraphs, `--max-seconds` pacing overrun, and cheap anxiety triggers. Backed by [`scripts/test_lint_story.py`](./scripts/test_lint_story.py).
+- **25 Cross-Platform Format Steal Templates [`references/format-steal-library.md`](./references/format-steal-library.md)**: 9 Short-Video shells + 8 Long-Form shells + 8 AI/Product Launch shells, each mapping *Familiar Setup → Pattern Break → Real Adaptation*.
+- **Progressive Disclosure Architecture**: Slim 117-line [`SKILL.md`](./SKILL.md) keeps idle context cost near zero; rubrics and shell libraries load on demand. Compatible with **Antigravity, Claude Code, Codex, Cursor, OpenClaw**, and any Agent supporting `SKILL.md`.
 
 ---
 
-## 一键安装（Cross-Agent Quick Install）
+## Quick Install (Cross-Agent)
 
-将本仓库克隆或复制到你对应 Agent 的 Skills 目录即可自动发现：
+Clone into your agent's skills directory for automatic discovery:
 
 ```bash
-# 方式 1：通用 Skills 目录（Antigravity / 多工具共享）
+# Option 1: Universal Skills directory (Antigravity / multi-agent shared)
 git clone https://github.com/kobingogo/addictive-storytelling-skill.git \
   ~/.agents/skills/addictive-storytelling
 
-# 方式 2：Claude Code
+# Option 2: Claude Code
 git clone https://github.com/kobingogo/addictive-storytelling-skill.git \
   ~/.claude/skills/addictive-storytelling
 
-# 方式 3：Antigravity 全局配置目录
+# Option 3: Antigravity global config
 git clone https://github.com/kobingogo/addictive-storytelling-skill.git \
   ~/.gemini/config/skills/addictive-storytelling
 
-# 方式 4：Codex / 项目级复用（放到当前项目根目录 .agents/skills/）
+# Option 4: Project-level (Codex / team repo)
 mkdir -p .agents/skills
 git clone https://github.com/kobingogo/addictive-storytelling-skill.git \
   .agents/skills/addictive-storytelling
 ```
 
-> 也可以直接把 [`SKILL.md`](./SKILL.md) 丢进任意支持自定义指令/Project Knowledge 的 AI 客户端使用。
+> Or simply paste [`SKILL.md`](./SKILL.md) into any AI client's Custom Instructions / Project Knowledge.
 
 ---
 
-## 独立运行确定性叙事体检器（CLI）
+## Standalone Deterministic Linter (CLI)
 
-哪怕不启动 Agent，你也可以直接拿脚本给任何短视频脚本、长文草稿或发布文案做 1 秒体检：
+Run instant structural checks on any script, article, or `.srt` file—even outside an Agent:
 
 ```bash
-# 检查短视频脚本（拦截前 2 秒出现产品名 ClipFlow，并限制口播 <= 60 秒）
+# Audit a short-form launch video (blocks product mention in first 2s & enforces <= 60s spoken pacing)
 python3 scripts/lint_story.py your_script.md --mode short-video --product "ClipFlow" --max-seconds 60 --strict
 
-# 直接体检现成短视频 .srt 字幕文件
+# Audit an exported .srt subtitle track directly
 python3 scripts/lint_story.py captions.srt --mode short-video --product "ClipFlow"
 
-# 检查 X 长文 / 公众号文章（自动覆盖 H1 标题与正文前段）
+# Audit an X Article / Substack / WeChat draft (covers both H1 title and opening body)
 python3 scripts/lint_story.py article.md --mode longform
 
-# 输出 JSON 给自动化工作流 / CI 使用，或运行内置回归测试
+# JSON output for CI / pipelines, or run the built-in regression test suite
 python3 scripts/lint_story.py pitch.md --mode launch --product "MyApp" --json
 python3 scripts/test_lint_story.py
 ```
 
-### 真实实测对比（摘自 [`examples/before_after_demo.md`](./examples/before_after_demo.md)）
+### Real Before / After Benchmark (from [`examples/before_after_demo.md`](./examples/before_after_demo.md))
 
-| 指标 | Before（AI 味硬广脚本） | After（过完 5 关改造后） |
+| Metric | Before (Typical AI Ad Script) | After (5-Gate Rewrite) |
 | :--- | :--- | :--- |
-| **`lint_story.py` 基础分** | **4 / 100（FAIL · 4 个 P0 阻断）** | **100 / 100（PASS · 0 错误 0 警告）** |
-| **开头前 2 秒** | 直接念产品名 + “今天给大家介绍一款革命性神器” | 没收 10 年剪辑师鼠标，60 秒口述剪片赌宵夜（产品藏到第 50 秒） |
-| **信任捷径** | 泛滥头衔“前大厂总监” | 具体现场细节：10 年 Premiere 老手 + 30 轨商业片 |
-| **因果张力（But/Therefore vs And-Then）** | `0 vs 4`（然后 / 接着 / 随后 / 此外） | **`5 vs 0`**（但是 → 于是 → 结果 → 反而） |
-| **抽象黑话命中** | `8 处`（底层逻辑 / 深度赋能 / 全链路…） | **`0 处`**（全程闭眼可见动作画面） |
-| **转发情绪象限** | 左上区廉价焦虑（“99% 的人都被淘汰”） | 右上区高能正向（**惊喜 + 黑色幽默**） |
+| **`lint_story.py` Score** | **4 / 100 (`FAIL` · 4 P0 Errors)** | **100 / 100 (`PASS` · 0 Errors, 0 Warnings)** |
+| **First 2 Seconds** | Leads with brand name + *"Introducing our revolutionary AI tool…"* | Confiscates a 10-year editor's mouse; 60s voice-only edit bet (brand hidden until 50s) |
+| **Authority Shortcut** | Overused cliché title (*"Ex-BigTech Director"*) | Concrete field detail: 10-year Premiere veteran facing a 30-track commercial timeline |
+| **Causal Tension (`But/Therefore` vs `And-Then`)** | `0 vs 4` (flat event list) | **`5 vs 0`** (conflict → consequence chain) |
+| **Abstract AI Buzzwords** | `8 hits` (synergy / end-to-end / empower…) | **`0 hits`** (100% eyes-closed visual actions) |
+| **Share Emotion Quadrant** | Upper-Left cheap anxiety (*"99% will be left behind"*) | Upper-Right high-energy positive (**Surprise + Relatable Humor**) |
 
-完整改造过程与两份真实脚本见：[examples/before_after_demo.md](./examples/before_after_demo.md)。
+See the full walkthrough and raw CLI logs in [`examples/before_after_demo.md`](./examples/before_after_demo.md).
 
 ---
 
-## 仓库结构
+## Repository Layout
 
 ```text
 addictive-storytelling-skill/
-├── SKILL.md                           # 核心 Agent Skill 指令（YAML frontmatter + 3 模式 + 5 关硬门禁）
-├── README.md                          # 使用文档与实测对比
-├── LICENSE                            # MIT 开源协议
-├── X_REPLY_SHARE.md                   # X 评论区即贴即用分享文案 + 独立精简单卡版
+├── SKILL.md                           # Core cross-agent Skill specification (3 modes × 5 hard gates)
+├── README.md                          # English documentation (default)
+├── README.zh-CN.md                    # 简体中文文档
+├── README.zh-TW.md                    # 繁體中文文檔
+├── README.ja.md                       # 日本語ドキュメント
+├── LICENSE                            # MIT License
+├── X_REPLY_SHARE.md                   # Ready-to-post X reply kit + standalone single-card prompt
 ├── references/
-│   ├── format-steal-library.md        # 25 套跨平台爆款「结构借壳」库（短视频 / 长文 / 产品冷启动）
-│   └── psychology-rubric.md           # 100 分制评分卡、6 情绪弧线、四象限安检、契诃夫之枪台账
+│   ├── format-steal-library.md        # 25 cross-platform Format Steal shells
+│   └── psychology-rubric.md           # 100-pt scorecard, 6 emotional arcs, quadrant & Chekhov's Gun ledger
 ├── scripts/
-│   ├── lint_story.py                  # 零依赖 Python 确定性叙事静态校验脚本（v0.1.0，原生支持 .srt 与分镜）
-│   └── test_lint_story.py             # 自动化回归单元测试套件
+│   ├── lint_story.py                  # Zero-dependency deterministic Python linter (v0.1.0, .srt & storyboard aware)
+│   └── test_lint_story.py             # Automated regression unit test suite
 └── examples/
-    └── before_after_demo.md           # 实测 4/100 → 100/100 完整改造案例
+    └── before_after_demo.md           # Verified 4/100 → 100/100 end-to-end transformation
 ```
 
 ---
 
-## 致谢与理论溯源
+## Credits & Empirical Foundations
 
-- 核心五步框架灵感来自 **Tuan Le（[@tuanle](https://x.com/tuanle)）** 的原 X 长文 [*A Masterclass On The Psychology Behind Addictive Storytelling*](https://x.com/tuanle/status/2127094045239566601)。
-- 底层实证依据：Robert Zajonc (1968) *Mere Exposure Effect*、Will Storr *The Science of Storytelling*、George Loewenstein (1994) *Information Gap Theory*、Melanie Green & Timothy Brock (2000) *Narrative Transportation*、Stephens, Silbert & Hasson (*PNAS* 2010) *Neural Coupling*、Gutman (1982) *Means-End Chain Theory*、Andrew Reagan et al. (2016) *6 Emotional Arcs*、Jonah Berger & Katherine Milkman (2012) *High-Arousal Social Sharing*。
+- Core 5-step playbook inspired by **Tuan Le ([@tuanle](https://x.com/tuanle))**: [*A Masterclass On The Psychology Behind Addictive Storytelling*](https://x.com/tuanle/status/2127094045239566601).
+- Underlying research: Robert Zajonc (1968) *Mere Exposure Effect*, Will Storr *The Science of Storytelling*, George Loewenstein (1994) *Information Gap Theory*, Melanie Green & Timothy Brock (2000) *Narrative Transportation*, Stephens, Silbert & Hasson (*PNAS* 2010) *Neural Coupling*, Gutman (1982) *Means-End Chain Theory*, Andrew Reagan et al. (2016) *6 Emotional Arcs*, Jonah Berger & Katherine Milkman (2012) *High-Arousal Social Sharing*.
 
 ## License
 
