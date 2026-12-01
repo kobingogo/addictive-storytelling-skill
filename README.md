@@ -26,7 +26,7 @@
 
 ### 核心特性
 - **全能三场景三模式**：全面覆盖 `short-video`（短视频脚本）、`longform`（X 长文 / 公众号 / Substack）、`launch`（AI 工具 / SaaS 产品冷启动），内置 **从 0 搭骨架（Create） / 毒舌诊断改写（Audit） / 爆款反推借壳（Deconstruct）** 三大工作模式。
-- **确定性体检引擎 [`scripts/lint_story.py`](./scripts/lint_story.py)（v1.1 + 回归测试套件）**：纯 Python 3.9+ 标准库（零第三方依赖），原生支持 **Markdown / 纯文本 / 分镜稿（自动剥离 `[画面]` 与时间戳）/ `.srt` 字幕**，自动扫描 7 类致命结构病灶（H1 标题与前 2 秒产品硬广、烂大街头衔、中英 AI 黑话与无画面词、对称精确的 `And-Then` vs `But/Therefore` 统计、超长段落与 `--max-seconds` 时长守卫、廉价焦虑诱导、开头悬念缺失），精准定位行号并附带 `scripts/test_lint_story.py` 自动化回归单测。
+- **确定性体检引擎 [`scripts/lint_story.py`](./scripts/lint_story.py)（v0.1.0 + 回归测试套件）**：纯 Python 3.9+ 标准库（零第三方依赖），原生支持 **Markdown / 纯文本 / 分镜稿（自动剥离 `[画面]` 与时间戳）/ `.srt` 字幕**，自动扫描 7 类致命结构病灶（H1 标题与前 2 秒产品硬广、烂大街头衔、中英 AI 黑话与无画面词、对称精确的 `And-Then` vs `But/Therefore` 统计、超长段落与 `--max-seconds` 时长守卫、廉价焦虑诱导、开头悬念缺失），精准定位行号并附带 `scripts/test_lint_story.py` 自动化回归单测。
 - **25 套跨赛道「结构借壳」实战库 [`references/format-steal-library.md`](./references/format-steal-library.md)**：短视频 9 壳 + 长文 8 壳 + 产品冷启动 8 壳，均附“熟壳原型 + 破预期机关 + 中文改写范例”。
 - **渐进式披露（Progressive Disclosure）**：主文件 [`SKILL.md`](./SKILL.md) 极度精炼不吃上下文，打分表与壳库按需加载，适配 **Antigravity / Claude Code / Codex / Cursor / OpenClaw** 等所有支持 `SKILL.md` 的 Agent。
 
@@ -105,7 +105,7 @@ addictive-storytelling-skill/
 │   ├── format-steal-library.md        # 25 套跨平台爆款「结构借壳」库（短视频 / 长文 / 产品冷启动）
 │   └── psychology-rubric.md           # 100 分制评分卡、6 情绪弧线、四象限安检、契诃夫之枪台账
 ├── scripts/
-│   ├── lint_story.py                  # 零依赖 Python 确定性叙事静态校验脚本（v1.1，原生支持 .srt 与分镜）
+│   ├── lint_story.py                  # 零依赖 Python 确定性叙事静态校验脚本（v0.1.0，原生支持 .srt 与分镜）
 │   └── test_lint_story.py             # 自动化回归单元测试套件
 └── examples/
     └── before_after_demo.md           # 实测 4/100 → 100/100 完整改造案例

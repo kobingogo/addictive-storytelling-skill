@@ -100,7 +100,7 @@ Every deliverable MUST pass all 5 gates in order. Do not skip directly to prose.
 
 Before returning any drafted or rewritten piece to the user:
 
-1. Save **only the pure script / article / `.srt` text** to a temp file (exclude the 5-Gate Blueprint Table; `lint_story.py` v1.1 automatically strips `.srt` timecodes and `[画面]`/`[0:00-0:03]` storyboard tags) and run:
+1. Save **only the pure script / article / `.srt` text** to a temp file (exclude the 5-Gate Blueprint Table; `lint_story.py` v0.1.0 automatically strips `.srt` timecodes and `[画面]`/`[0:00-0:03]` storyboard tags) and run:
    ```bash
    python3 <skill_dir>/scripts/lint_story.py <draft_file> \
      --mode <short-video|longform|launch> [--product "<name>"] [--max-seconds <N>] --strict

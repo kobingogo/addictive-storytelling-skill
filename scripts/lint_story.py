@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic static linter for the Addictive Storytelling 5-Gate Skill (v1.1).
+"""Deterministic static linter for the Addictive Storytelling 5-Gate Skill (v0.1.0).
 
 Zero third-party dependencies (Python 3.9+ stdlib only).
 Checks concrete structural anti-patterns across short-form video scripts
@@ -601,7 +601,7 @@ def format_human(report: Dict[str, object]) -> str:
         else f"~{m['estimated_spoken_seconds']}s spoken"
     )
     lines = [
-        "=== Addictive Storytelling Deterministic Lint (v1.1) ===",
+        "=== Addictive Storytelling Deterministic Lint (v0.1.0) ===",
         f"Status : {status} | Baseline Score: {report['score']}/100 | Mode: {report['mode']}",
         (
             f"Metrics: {m['total_units']} units ({pace_str}) | "
@@ -625,7 +625,7 @@ def format_human(report: Dict[str, object]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Deterministic 5-Gate Addictive Storytelling Linter (v1.1)")
+    parser = argparse.ArgumentParser(description="Deterministic 5-Gate Addictive Storytelling Linter (v0.1.0)")
     parser.add_argument("input", help="Path to draft file (.md/.txt/.srt), or '-' to read from stdin")
     parser.add_argument(
         "--mode",

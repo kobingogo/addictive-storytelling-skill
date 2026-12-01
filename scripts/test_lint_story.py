@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression test suite for scripts/lint_story.py (v1.1).
+"""Regression test suite for scripts/lint_story.py (v0.1.0).
 
 Guards against every edge case discovered during cold-start subagent evaluation.
 Run with: python3 scripts/test_lint_story.py
@@ -11,7 +11,7 @@ import unittest
 from lint_story import analyze
 
 
-class TestLintStoryV11(unittest.TestCase):
+class TestLintStory(unittest.TestCase):
     def test_h1_title_is_audited_in_longform(self) -> None:
         draft = (
             "# 今天给大家介绍 CodePilot！前大厂总监深度赋能全链路，99%的人都被淘汰\n\n"
